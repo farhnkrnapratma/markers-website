@@ -1,5 +1,7 @@
 # markers-website
 
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/stZqvYiNAK17m5zy7ERCb/U719pnF7ZS4uqBjC7vQruy/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/stZqvYiNAK17m5zy7ERCb/U719pnF7ZS4uqBjC7vQruy/tree/main) [![codecov](https://codecov.io/gh/farhnkrnapratma/markers-website/graph/badge.svg)](https://codecov.io/gh/farhnkrnapratma/markers-website) [![Website](https://img.shields.io/website?url=https%3A%2F%2Fmarkers.fkp.my.id)](https://markers.fkp.my.id) [![Conventional Commits](https://img.shields.io/badge/Conventional_Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org) [![Built with Nix](https://img.shields.io/badge/built_with-Nix-5277C3?logo=nixos&logoColor=white)](https://nixos.org) ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
+
 The website for [Markers](https://github.com/farhnkrnapratma/markers), at [markers.fkp.my.id](https://markers.fkp.my.id): the documentation and a full-width playground that converts HTML to Markdown in the browser with the Markers WebAssembly build.
 
 - Pages are MDRS files in [`content/`](content), rendered to HTML at build time by [`@mdrs/core`](https://github.com/farhnkrnapratma/mdrs).
