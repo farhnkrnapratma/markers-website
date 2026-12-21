@@ -23,8 +23,7 @@ export interface ConversionOptions {
 }
 
 export type Outcome =
-    | { ok: true; markdown: string; summary: string }
-    | { ok: false; message: string };
+    { ok: true; markdown: string; summary: string } | { ok: false; message: string };
 
 export const defaultSettings: Settings = {
     headingStyle: 'atx',
