@@ -5,7 +5,12 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
+    import Dropdown from '@farhnkrnapratma/docs-ui/components/Dropdown.svelte';
+    import IconButton from '@farhnkrnapratma/docs-ui/components/IconButton.svelte';
+    import Input from '@farhnkrnapratma/docs-ui/components/Input.svelte';
     import PlaygroundShell from '@farhnkrnapratma/docs-ui/layout/PlaygroundShell.svelte';
+    import { Copy, Link } from '@lucide/svelte';
+    import { replaceState } from '$app/navigation';
     import CodeEditor from '@mdrs/editor/CodeEditor.svelte';
     import { onMount } from 'svelte';
     import Brand from '#lib/Brand.svelte';
@@ -61,7 +66,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             } else {
                 failure = outcome.message;
             }
-            history.replaceState(history.state, '', `#code=${encodeSource(html)}`);
+            replaceState(`#code=${encodeSource(html)}`, {});
         }, 120);
         return () => clearTimeout(timer);
     });
@@ -80,9 +85,6 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         }
     }
 
-    const field = 'rounded-md border border-line bg-surface px-2 py-1';
-    const button =
-        'rounded-md border border-line px-2 py-1 hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50';
 </script>
 
 <svelte:head>
@@ -96,94 +98,79 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 </svelte:head>
 
 <PlaygroundShell
+    homeLabel="{siteName} home"
+    title="{siteName} playground"
     sourceLabel="HTML"
     outputLabel="Markdown"
     storageKey="markers-playground-split">
-    {#snippet header()}
-        <a
-            href="/"
-            aria-label="{siteName} home"
-            class="flex shrink-0 items-center"><Brand size="1.4em" /></a>
-        <h1 class="sr-only">{siteName} playground</h1>
-        <div class="flex flex-wrap items-center gap-3 text-sm">
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Headings</span>
-                <select
-                    bind:value={settings.headingStyle}
-                    class={field}>
-                    <option value="atx">ATX (#)</option>
-                    <option value="setext">Setext</option>
-                </select>
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Links</span>
-                <select
-                    bind:value={settings.linkStyle}
-                    class={field}>
-                    <option value="inline">Inline</option>
-                    <option value="referenced">Referenced</option>
-                </select>
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Fence</span>
-                <select
-                    bind:value={settings.codeFence}
-                    class={field}>
-                    <option value="`">```</option>
-                    <option value="~">~~~</option>
-                </select>
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Bullet</span>
-                <select
-                    bind:value={settings.bulletMarker}
-                    class={field}>
-                    <option value="-">-</option>
-                    <option value="*">*</option>
-                    <option value="+">+</option>
-                </select>
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Base URL</span>
-                <input
-                    type="url"
-                    placeholder="https://example.com/"
-                    bind:value={settings.baseUrl}
-                    class="{field} w-44" />
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Exclude</span>
-                <input
-                    type="text"
-                    placeholder="footer, .ads"
-                    aria-describedby="selector-hint"
-                    bind:value={settings.excludeSelectors}
-                    class="{field} w-32" />
-            </label>
-            <label class="flex items-center gap-1.5">
-                <span class="text-fg-muted">Include</span>
-                <input
-                    type="text"
-                    placeholder="nav"
-                    aria-describedby="selector-hint"
-                    bind:value={settings.includeSelectors}
-                    class="{field} w-24" />
-            </label>
-            <span
-                id="selector-hint"
-                class="sr-only">Comma-separated CSS selectors</span>
+    {#snippet brand()}<Brand size="1.6em" />{/snippet}
+    {#snippet options()}
+        <div class="grid grid-cols-2 gap-2">
+            <Dropdown
+                label="Headings"
+                size="sm"
+                fullWidth
+                options={[{ value: 'atx', label: 'ATX (#)' }, { value: 'setext', label: 'Setext' }]}
+                bind:value={settings.headingStyle} />
+            <Dropdown
+                label="Links"
+                size="sm"
+                fullWidth
+                options={[{ value: 'inline', label: 'Inline' }, { value: 'referenced', label: 'Referenced' }]}
+                bind:value={settings.linkStyle} />
+            <Dropdown
+                label="Fence"
+                size="sm"
+                fullWidth
+                options={[{ value: '`', label: '```' }, { value: '~', label: '~~~' }]}
+                bind:value={settings.codeFence} />
+            <Dropdown
+                label="Bullet"
+                size="sm"
+                fullWidth
+                options={[{ value: '-', label: '-' }, { value: '*', label: '*' }, { value: '+', label: '+' }]}
+                bind:value={settings.bulletMarker} />
         </div>
-        <div class="ml-auto flex gap-2 text-sm">
-            <button
-                type="button"
-                onclick={() => copy(markdown, 'Markdown copied')}
-                disabled={!markdown}
-                class={button}>Copy Markdown</button>
-            <button
-                type="button"
-                onclick={() => copy(location.href, 'Link copied')}
-                class={button}>Copy link</button>
-        </div>
+        <Input
+            variant="floating"
+            type="url"
+            label="Base URL"
+            placeholder="https://example.com/"
+            bind:value={settings.baseUrl} />
+        <Input
+            variant="floating"
+            label="Exclude"
+            placeholder="footer, .ads"
+            title="Comma-separated CSS selectors"
+            bind:value={settings.excludeSelectors} />
+        <Input
+            variant="floating"
+            label="Include"
+            placeholder="nav"
+            title="Comma-separated CSS selectors"
+            bind:value={settings.includeSelectors} />
+    {/snippet}
+    {#snippet actions()}
+        <IconButton
+            ariaLabel="Copy link"
+            tooltip="Copy link"
+            tooltipPlacement="bottom"
+            onclick={() => copy(location.href, 'Link copied')}>
+            <Link class="size-4" />
+        </IconButton>
+    {/snippet}
+    {#snippet outputActions()}
+        <IconButton
+            ariaLabel="Copy Markdown"
+            tooltip="Copy Markdown"
+            tooltipPlacement="bottom"
+            tooltipAlign="right"
+            variant="ghost"
+            size="xs"
+            disabled={!markdown}
+            onclick={() => copy(markdown, 'Markdown copied')}>
+            <Copy class="size-3.5" />
+        </IconButton>
     {/snippet}
     {#snippet source()}
         <CodeEditor
@@ -197,7 +184,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
             language="mdrs"
             label="Markdown output"
             readonly
-            wrap />
+            wrap
+            status={false} />
     {/snippet}
     {#snippet status()}
         <p class="truncate">
