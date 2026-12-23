@@ -47,9 +47,15 @@ test('the playground converts as you type, applies options and shares links', as
     await expect(output).not.toHaveValue(/javascript:|track\(\)|Blog/);
     await editor.fill('<h2>Hi</h2><p><a href="/x">x</a></p>');
     await expect(output).toHaveValue('## Hi\n\n[x](/x)');
+    const options = async () => {
+        if (!(await page.getByLabel('Base URL').isVisible()))
+            await page.getByRole('button', { name: 'Options' }).click();
+    };
+    await options();
     await page.getByLabel('Base URL').fill('https://example.com/');
     await expect(output).toHaveValue('## Hi\n\n[x](https://example.com/x)');
-    await page.getByLabel('Headings').selectOption('setext');
+    await page.getByRole('button', { name: /Headings/ }).click();
+    await page.getByRole('option', { name: 'Setext' }).click();
     await expect(output).toHaveValue(/^Hi\n--/);
     await expect(page).toHaveURL(/#code=/);
     const shared = page.url();
@@ -58,6 +64,7 @@ test('the playground converts as you type, applies options and shares links', as
     await expect(page.getByRole('textbox', { name: 'HTML source' })).toHaveValue(
         '<h2>Hi</h2><p><a href="/x">x</a></p>'
     );
+    await options();
     await page.getByLabel('Exclude').fill('[[');
     await expect(page.getByRole('status')).toContainText(/selector|invalid|parse/i);
 });
