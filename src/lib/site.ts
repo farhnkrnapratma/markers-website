@@ -12,7 +12,7 @@ export const packageName = '@farhnkrnapratma/markers';
 export const headerLinks: NavLink[] = [
     { href: '/docs/api', label: 'Docs' },
     { href: '/playground', label: 'Playground' },
-    { href: repositoryUrl, label: 'GitHub' }
+    { href: repositoryUrl, label: 'GitHub', external: true }
 ];
 
 export const footerLinks: NavLink[] = [
